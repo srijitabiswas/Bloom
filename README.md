@@ -33,27 +33,14 @@ A calm and engaging productivity web application designed to help users organize
 - GitHub
 - VS Code
 
-Purpose
+### Purpose
 
 Bloom is designed around a simple idea:
+Productivity should feel encouraging, not overwhelming. Instead of treating productivity as a list of endless tasks, Bloom combines task management, habits, mood tracking, and a growing virtual garden to make everyday progress feel more visible and rewarding.
 
-Productivity should feel encouraging, not overwhelming.
-
-Instead of treating productivity as a list of endless tasks, Bloom combines task management, habits, mood tracking, and a growing virtual garden to make everyday progress feel more visible and rewarding.
-
-Status
-
+### Status
 Bloom is currently under active development.
 
-Currently available
-Authentication
-Task management
-Habit tracking
-Mood tracking
-Garden progression
-
-More productivity and personalization features are planned for future updates.
-
-License
+### License
 
 This project was created for educational and internship purposes.
