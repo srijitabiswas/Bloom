@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+/*
+  Tailwind v4 is CSS-first: tokens declared in @theme both become real CSS
+  variables AND generate matching utilities (bg-cream, rounded-lg, font-display...).
+  Runtime theme switching (light/dark/lavender) works by overriding these same
+  variable names under [data-theme="..."] below — the utilities never change,
+  only the values they resolve to. See docs/02-design-system.md for the full
+  rationale behind every value here.
+*/
+
+@theme {
+  --color-cream: #FAF5EE;
+  --color-surface: #FFFDF9;
+  --color-surface-alt: #EFE1CC;
+  --color-ink: #3A3532;
+  --color-ink-soft: #6B6255;
+  --color-border: #E8DFD1;
+  --color-primary: #7C6A9C;
+  --color-primary-hover: #655280;
+  --color-lavender: #E4D9F5;
+  --color-pink: #F0B8C6;
+  --color-sage: #93AC85;
+  --color-sage-light: #C3D4B9;
+  --color-brown: #8A6E52;
+  --color-amber: #E3B873;
+  --color-coral: #E0897B;
+
+  --font-display: 'Fraunces', serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  --shadow-sm: 0 2px 8px rgba(122, 98, 71, 0.06);
+  --shadow-md: 0 8px 24px rgba(122, 98, 71, 0.10);
+  --shadow-lg: 0 16px 40px rgba(122, 98, 71, 0.14);
+}
+
+/* Dark theme — deep warm charcoal-plum, never pure black */
+[data-theme="dark"] {
+  --color-cream: #201C24;
+  --color-surface: #2A2530;
+  --color-surface-alt: #332C3A;
+  --color-ink: #F3EFE9;
+  --color-ink-soft: #B8AFC2;
+  --color-border: #3A3441;
+  --color-primary: #A996C4;
+  --color-primary-hover: #C0AEDA;
+  --color-lavender: #443A55;
+  --color-pink: #5B3E48;
+  --color-sage: #7C9770;
+  --color-sage-light: #3C4A38;
+  --color-brown: #A98F72;
+  --color-amber: #C99A5C;
+  --color-coral: #C97466;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.20);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.34);
+}
+
+/* Lavender theme — same structure, cooler cast. Pink/Sage/plain-Light follow
+   this identical pattern later; adding them is a values-only change. */
+[data-theme="lavender"] {
+  --color-cream: #F3EFFB;
+  --color-surface: #FCFBFF;
+  --color-surface-alt: #E6DEF5;
+  --color-primary: #6E5A94;
+  --color-primary-hover: #5A4880;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: light;
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  ::selection {
+    background-color: var(--color-lavender);
+    color: var(--color-primary-hover);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Numeric/utility moments — streak counts, timers, stats — use tabular figures */
+  .font-mono {
+    font-feature-settings: 'tnum';
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
